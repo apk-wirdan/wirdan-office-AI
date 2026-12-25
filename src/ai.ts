@@ -25,21 +25,12 @@ function explain(e: unknown) {
   return { code: "internal", message: "Terjadi gangguan di server" };
 }
 
-/** Meneruskan jawaban Claude sebagai NDJSON: {t} potongan teks, {ping}, {done, truncated}, atau {error}. */
-export async function chat(env: Env, ctx: ExecutionContext, uid: string, body: unknown): Promise<Response> {
-  const { messages, tier } = parse(body);
-  if (!env.ANTHROPIC_API_KEY) throw new ApiError(503, "setup", "ANTHROPIC_API_KEY belum dipasang di Worker");
-  await checkBudget(env, uid);
-
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  const stream = client.beta.messages.stream({
-    model: env.CLAUDE_MODEL,
-    max_tokens: 32_000,
-    output_config: { effort: EFFORT[tier] },
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default", // bila ditolak pengaman, dicoba lagi di model cadangan
-    messages,
-  });
+const model = env.GEMINI_MODEL || "gemini-4-neon";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
+  const payload = {
+    contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+    generationConfig: { maxOutputTokens: 65_536 },
+  };
 
   const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
   const w = writable.getWriter(), enc = new TextEncoder();
