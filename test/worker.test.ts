@@ -22,7 +22,7 @@ const sse = () => [
 
 beforeAll(async () => {
   proxy = await getPlatformProxy<Env>({ persist: false });
-  env = { ...proxy.env, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_EMAILS: "bos@contoh.id, @tim.id", ANTHROPIC_API_KEY: "uji", DAILY_TOKEN_LIMIT: "300" };
+ env = { ...proxy.env, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_EMAILS: "bos@contoh.id, @tim.id", GEMINI_API_KEY: "uji", GEMINI_MODEL: "gemini-4-neon", DAILY_TOKEN_LIMIT: "300" };
   for (const q of readFileSync("migrations/0001_awal.sql", "utf8").replace(/--.*$/gm, "").split(";").map((s) => s.trim()).filter(Boolean)) await env.DB.prepare(q).run();
   const pair = await generateKeyPair("RS256"); key = pair.privateKey; bad = (await generateKeyPair("RS256")).privateKey;
   const jwk = { ...(await exportJWK(pair.publicKey)), kid: "k", alg: "RS256", use: "sig" };
