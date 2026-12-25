@@ -14,7 +14,7 @@
     "FIREBASE_PROJECT_ID": "wirdan-office-ai",
     "FIREBASE_API_KEY": "AIzaSyB2U02VLmACDA4_jJDxUByY3WHUnhvEMlQ",
     "FIREBASE_AUTH_DOMAIN": "wirdan-office-ai.firebaseapp.com",
-    "CLAUDE_MODEL": "claude-opus-5-6",
+    "GEMINI_MODEL": "gemini-4-neon",
     // Per pengguna per hari (UTC), masukan + keluaran
     "DAILY_TOKEN_LIMIT": "500000"
   }
