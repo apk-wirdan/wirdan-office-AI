@@ -84,3 +84,18 @@ dialog h2{overflow-wrap:anywhere;font-size:17px}
  body.sheet #lift,body.sheet #tools{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* jenis pekerjaan dan studio berkas */
+#kerja{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#kerja button{min-height:44px;padding:4px 6px;font-size:13px;line-height:1.2}#kerja button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+select{font:inherit;color:inherit;width:100%;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--p)}
+.opsi{display:flex;gap:8px}.opsi label{flex:1;display:grid;gap:6px}.it label select{margin-top:6px}#titip:empty{display:none}#titip .file{display:flex;justify-content:space-between;gap:8px}
+#body .file{min-height:44px}
+.studio{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}.studio .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}.studio .bar:empty{display:none}.studio .bar select{width:auto;font-weight:600;font-size:14px}
+.studio .isi{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center}.studio .isi>p{max-width:760px;width:100%}
+.cek{display:flex;align-items:center;gap:8px;min-height:44px}.cek input{width:20px;height:20px}
+.kertas{background:#fff;width:100%;max-width:794px;padding:clamp(20px,7vw,72px);box-shadow:0 2px 18px rgba(10,14,28,.16);border-radius:4px}
+.karya{max-width:100%;max-height:min(66dvh,640px);object-fit:contain;box-shadow:0 2px 18px rgba(10,14,28,.2);background:#fff;flex:none}
+.layar{max-width:100%;max-height:min(54dvh,560px);border-radius:12px;background:#000;flex:none}.kendali{display:flex;gap:12px;align-items:center;width:100%;max-width:560px}.kendali input{flex:1;padding:0;border:0;accent-color:var(--acc);min-height:44px}.kendali .sm{white-space:nowrap}
+.prompter{font-size:20px;font-weight:700;text-align:center;line-height:1.4}.prompter:empty{display:none}.rek{background:#b3261e!important;color:#fff!important}
+.grid{overflow:auto;width:100%;flex:none;max-height:58dvh;border:1px solid var(--line);border-radius:8px}.grid table{border-collapse:collapse;font-size:13px}.grid td,.grid th{border:1px solid var(--line);padding:5px 9px;white-space:nowrap;max-width:340px;overflow:hidden;text-overflow:ellipsis}.grid th{background:var(--soft);color:var(--mut);font-weight:600;text-align:center}.grid td{cursor:cell}.grid .num{text-align:right;font-variant-numeric:tabular-nums}
+.grid .judul{font-size:17px;font-weight:800}.grid .kepala{background:#1e3a5f;color:#fff;font-weight:700;text-align:center}.grid .total{font-weight:800;border-top:2px solid var(--ink)}.grid .input{color:#1d4ed8}.night .grid .input{color:#9db8ff}.grid .salah{background:#b3261e;color:#fff}
+.rumus{font:14px/1.5 ui-monospace,monospace;background:var(--soft);padding:8px 12px;border-radius:8px;overflow-wrap:anywhere}.awas{background:#ffd166;color:#3a2700;padding:10px 14px;border-radius:10px;font-weight:600}.naskah{display:grid;gap:14px;width:100%;max-width:640px}.chips [aria-pressed=true]{background:var(--acc);color:var(--on)}

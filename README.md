@@ -1,6 +1,20 @@
 # Wirdan Office AI
 
-Kantor virtual 3D dengan enam karyawan AI. Pemilik memberi target, tim mengerjakannya dari riset sampai promosi, lalu hasilnya menunggu keputusan di Approval Inbox.
+Kantor virtual 3D dengan empat belas karyawan AI. Pemilik memilih jenis pekerjaan dan memberi target, tim mengerjakannya, lalu hasilnya menunggu keputusan di Approval Inbox.
+
+| Pekerjaan | Karyawan | Hasil unduhan |
+|---|---|---|
+| Aplikasi | Arka, Sekar, Laras, Bima, Teguh, Kirana | HTML dan materi promosi |
+| Surat | Ratna | Word, cetak atau PDF |
+| Analisa dokumen | Nadia | Word, cetak atau PDF |
+| Excel & rumus | Hendra | Excel dengan rumus aktif |
+| Desain grafis, spanduk, kartu ucapan | Putri | PNG, PDF, SVG |
+| Video Reels, TikTok, YouTube | Kirana, Mei | Naskah, caption, MP4 |
+| Motion & animasi | Galih | MP4 |
+| Voice note | Melati | Naskah, WAV, MP3 bila suara AI aktif |
+| Iklan produk | Fajar, Putri, Mei | Naskah iklan, gambar, MP4 |
+
+Teguh memeriksa semua hasil kecuali voice note, paling banyak tiga putaran.
 
 | Bagian | Layanan |
 |---|---|
@@ -109,6 +123,29 @@ Simpan dengan **Ctrl+S**. Jangan menulis kunci API Claude atau token Cloudflare 
 
 Setelah memperbaiki, buka **Actions > Periksa dan deploy > Run workflow** untuk mengulang deploy. Perbaikan langkah 5 dan 6 tidak perlu deploy ulang dari GitHub.
 
+## Memakai pekerjaan kantor
+
+1. Di tab **Proyek**, pilih jenis pekerjaan, tulis kebutuhan Anda, dan lampirkan berkas bila ada (paling banyak 6).
+2. Lampiran yang didukung: PDF (maks. 4,5 MB), Word `.docx`, Excel `.xlsx`, CSV, PowerPoint `.pptx`, teks, dan gambar. Simpan ulang format lama `.doc` dan `.xls` ke format baru lebih dulu.
+3. Isi alamat, kontak, kota, dan penanda tangan di tab **Brain** agar kop surat lengkap. Data yang tidak diketahui ditulis `........`.
+4. Buka hasilnya, lalu unduh, setujui, atau minta revisi.
+
+Yang perlu diketahui:
+
+- Video dibuat sebagai motion graphic dari gambar, teks, dan foto lampiran. Kantor ini tidak menyunting rekaman kamera.
+- Pakai Chrome atau Edge terbaru untuk mengunduh MP4.
+- Isi dan rumus Excel terlampir ikut tersalin, tetapi warna, grafik, dan makronya tidak. Simpan berkas aslinya.
+- Lampiran PDF, gambar, dan video memakai lebih banyak token daripada surat biasa.
+
+## Opsional: suara AI
+
+Tanpa pengaturan ini, naskah suara tetap bisa didengar lewat suara perangkat, dan Anda bisa merekam suara sendiri. Agar kantor membuat berkas suara AI:
+
+1. Di https://console.cloud.google.com, aktifkan **Cloud Text-to-Speech API**. Google meminta akun penagihan.
+2. Buka **APIs & Services > Credentials**, buat **API key**, lalu batasi hanya untuk Cloud Text-to-Speech API.
+3. Di Cloudflare, tambahkan `GOOGLE_TTS_API_KEY` dengan cara yang sama seperti langkah 5. Tipenya harus **Secret**.
+4. Muat ulang aplikasi. Tombol **Buat audio AI** dan **Buat suara AI** akan muncul.
+
 ## Mengubah berkas setelah terpasang
 
 Buka berkasnya di GitHub, klik ikon pensil, ubah, lalu **Commit changes** ke `main`. Setiap perubahan di `main` menjalankan pemeriksaan, uji, migrasi D1, lalu deploy otomatis. Pull request hanya diperiksa.
@@ -118,7 +155,7 @@ Buka berkasnya di GitHub, klik ikon pensil, ubah, lalu **Commit changes** ke `ma
 - **Perilaku karyawan:** ubah `skills/*/SKILL.md`, lalu commit. `skills.json` disusun otomatis saat deploy.
 - **Nama, bio, dan rupa karakter:** `public/js/people.js`
 - **Gedung dan perabot:** `public/js/world.js`
-- **Urutan kerja dan perintah tiap tahap:** `public/js/office.js`
+- **Urutan kerja dan perintah tiap tahap:** `public/js/office.js` (aplikasi) dan `public/js/tugas.js` (pekerjaan kantor)
 - **Company Brain:** diisi dari tab Brain di aplikasi. `company-brain/COMPANY_BRAIN.md` adalah templat aslinya.
 - **Model dan batas token harian:** `CLAUDE_MODEL` dan `DAILY_TOKEN_LIMIT` di `wrangler.jsonc`
 
@@ -143,4 +180,4 @@ D1 dan R2 lokal terpisah dari data asli. Panggilan Claude tetap nyata dan memaka
 - Kunci API hanya ada di Worker, tidak pernah dikirim ke browser.
 - Produk buatan AI dibuka di iframe terisolasi. Tidak ada yang diterbitkan otomatis.
 
-Three.js (MIT) dan Firebase JS SDK (Apache-2.0) disertakan di `public/vendor`.
+Three.js (MIT), Firebase JS SDK (Apache-2.0), mp4-muxer (MIT), dan huruf berlisensi SIL OFL disertakan di `public/vendor`.

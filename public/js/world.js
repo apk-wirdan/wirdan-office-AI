@@ -19,9 +19,13 @@ export const ROOMS = {
   qa:     {f: 1, name: 'Kontrol Kualitas', x: 7.5, z: 5.7, w: 15, color: '#12946d', aisle: 2.5, lead: [[7.5, 2.5], [7.5, 0]], desc: 'Penjaga mutu. Maksimal 3 putaran revisi sebelum eskalasi.'},
   ceo:    {f: 2, name: 'Ruang CEO', x: -9, z: -5.7, w: 12, color: '#4a3fd0', aisle: -2.3, lead: [[-9, -2.5], [-9, 0]], desc: 'Memecah target Anda menjadi tiket dan membaginya ke divisi.'},
   rapat:  {f: 2, name: 'Ruang Rapat', x: 6, z: -5.7, w: 18, color: '#33566f', aisle: -2.3, lead: [[6, -2.5], [6, 0]], desc: 'Papan tugas langsung di dinding, meja untuk 10 orang.'},
-  promosi:{f: 2, name: 'Divisi Pemasaran', x: -7.5, z: 5.7, w: 15, color: '#b97900', aisle: 2.5, lead: [[-7.5, 2.5], [-7.5, 0]], desc: 'Naskah penawaran, konten promosi, dan studio foto.'},
+  promosi:{f: 2, name: 'Divisi Pemasaran', x: -7.5, z: 5.7, w: 15, color: '#b97900', aisle: 2.5, lead: [[-7.5, 2.5], [-7.5, 0]], desc: 'Naskah penawaran, konten promosi, iklan produk, dan studio foto.'},
   pemilik:{f: 2, name: 'Ruang Pemilik', x: 7.5, z: 5.7, w: 15, color: '#c23b2e', aisle: 2.5, lead: [[7.5, 2.5], [7.5, 0]], desc: 'Kursi Anda. Setiap produk jadi menunggu keputusan di Approval Inbox.', tab: 'inbox'},
-  atap:   {f: 3, name: 'Taman Atap', x: -3, z: 4, w: 20, color: '#2f8f4e', aisle: 0, lead: [], desc: 'Kebun, gazebo, dan panel surya di puncak gedung.'},
+  admin:  {f: 3, name: 'Divisi Administrasi', x: -7.5, z: -5.7, w: 15, color: '#1d6fa5', aisle: -2.3, lead: [[-7.5, -2.5], [-7.5, 0]], desc: 'Surat menyurat, notulen, arsip, serta tabel dan rumus Excel.'},
+  studio: {f: 3, name: 'Studio Video & Animasi', x: 7.5, z: -5.7, w: 15, color: '#7a3ff2', aisle: -2.3, lead: [[7.5, -2.5], [7.5, 0]], desc: 'Reel, TikTok, YouTube, motion graphic, dan animasi.'},
+  suara:  {f: 3, name: 'Studio Suara', x: -7.5, z: 5.7, w: 15, color: '#c2410c', aisle: 2.5, lead: [[-7.5, 2.5], [-7.5, 0]], desc: 'Voice note, narasi, dan pengumuman.'},
+  cetak:  {f: 3, name: 'Ruang Cetak', x: 7.5, z: 5.7, w: 15, color: '#96690a', aisle: 2.5, lead: [[7.5, 2.5], [7.5, 0]], desc: 'Spanduk, X-banner, poster, dan kartu ucapan.'},
+  atap:   {f: 4, name: 'Taman Atap', x: -3, z: 4, w: 20, color: '#2f8f4e', aisle: 0, lead: [], desc: 'Kebun, gazebo, dan panel surya di puncak gedung.'},
   luar:   {f: 0, hidden: 1, x: -5, z: 14, w: 10, aisle: 13.4, lead: [[-5, 13.4], [-5, 9], [-1.5, 7.2], [-1.5, 0]]},
 };
 export const SPOTS = {};
@@ -69,11 +73,11 @@ function corridorWall(b, x0, x1, z, door, c) { glassWall(b, x0, z, door - .75, z
   b.box(1.5, .08, .12, c, door, 2.5, z); b.box(1.5, .5, .03, '#cfe8ff', door, 2.58, z, {k: 'glass'}); [-1, 1].forEach(s => b.box(.08, 2.55, .14, c, door + s * .75, 0, z));
   b.at(door - .72, 0, z, z < 0 ? -1.9 : 1.9, () => { b.box(1.2, 2.4, .04, '#dff1ff', z < 0 ? .6 : .6, .04, 0, {k: 'glass'}); b.box(.03, .5, .1, STEEL, 1.08, .9, 0, {k: 'metal'}); }); }
 function shell(b, f, rooms) { // pelat, fasad, koridor, lift
-  const top = f === 3; b.kind = 'out';
+  const top = f === 4; b.kind = 'out';
   b.box(31.4, .34, 21.4, '#f4f1ea', 0, -.36, 0); b.box(31.5, .08, 21.5, '#d8743c', 0, -.4, 0); b.kind = 'matte';
   if (f) for (let x = -12.5; x < 14; x += 5) for (let z = -8.6; z < 9; z += 4.3) b.box(1.6, .02, .34, '#fff3d6', x, -.43, z, {k: 'glow'}); // lampu plafon lantai bawahnya
   if (top) return;
-  floorPat(b, -15, 15, -1.4, 1.4, 'tile', '#e9e6e0'); b.box(24, .012, .5, ['#2f5bea', '#e8662a', '#4a3fd0'][f], -1.5, .012, 0);
+  floorPat(b, -15, 15, -1.4, 1.4, 'tile', '#e9e6e0'); b.box(24, .012, .5, ['#2f5bea', '#e8662a', '#4a3fd0', '#7a3ff2'][f], -1.5, .012, 0);
   b.kind = 'out';
   // fasad depan & samping
   for (let x = -15; x <= 15.01; x += 2.5) { const gate = f === 0 && x > -8 && x < -2; if (!gate || x === -7.5 || x === -2.5) b.box(.09, 3.36, .16, DARK, x, 0, 10); }
@@ -156,7 +160,7 @@ function floor2(b) {
   [-3, -1.5, 0, 1.5, 3].forEach((x, i) => { b.at(6 + x, 0, -4.55, 0, () => chair(b, '#33566f')); b.at(6 + x, 0, -7.45, Math.PI, () => chair(b, '#33566f')); spot('rapat' + i, 'rapat', 6 + x, -4.6, Math.PI, {pose: 'sit'}); spot('rapat' + (i + 5), 'rapat', 6 + x, -7.4, 0, {pose: 'sit', ex: 10.6}); });
   b.at(6, 0, -9.86, 0, () => board(b, 4.8, 2.1, 'kanban', .95)); b.at(-1, 0, -9.86, 0, () => board(b, 2.6, 1.6, 'sticky', 1.1)); b.furn(-1.6, -5.6, Math.PI / 2, () => { b.rbox(2.4, .8, .5, WOOD, 0, 0, 0); mug(b, .2, .8, 0, '#fff'); b.cyl(.12, .12, .3, STEEL, -.5, .8, 0, {k: 'metal'}); }); plant(b, 14.2, -9.2, 1.3); plant(b, 14.2, -2.2, 1.1); plant(b, 1.6, -9.3, 1.1); spot('presenter', 'rapat', 9.4, -8.9, -.3, {pose: 'point', ex: 10.8});
   // pemasaran
-  wdesk(b, 'copy', 'promosi', -13, 6.6, {c: '#e0a100', tex: ['social', 'chart'], top: '#fff'}); wdesk(b, 'video', 'promosi', -8.6, 6.6, {c: '#e0407b', tex: ['art', 'social'], top: '#fff'}); b.at(-3.4, 0, 1.52, 0, () => board(b, 3.6, 1.7, 'social', .9));
+  wdesk(b, 'copy', 'promosi', -13, 6.6, {c: '#e0a100', tex: ['social', 'chart'], top: '#fff'}); wdesk(b, 'fajar', 'promosi', -8.6, 6.6, {c: '#e0407b', tex: ['social', 'chart'], top: '#fff'}); b.at(-3.4, 0, 1.52, 0, () => board(b, 3.6, 1.7, 'social', .9));
   b.box(4, .02, 3, '#ffd166', -2.6, .012, 7.2); b.box(.06, 2.7, 3, '#ffd166', -.4, 0, 7.2); b.furn(-1.7, 7.2, 0, () => { b.rbox(.7, .4, .7, '#fff', 0, 0, 0); b.rbox(.3, .4, .3, '#e0407b', 0, .4, 0); b.box(.05, .41, .31, '#fff', 0, .4, 0); });
   [[-3.9, 5.7, .7], [-3.9, 8.8, 2.4]].forEach(([x, z, r]) => b.furn(x, z, r, () => { [0, 2.1, 4.2].forEach(a => b.box(.03, .9, .03, DARK, Math.sin(a) * .18, 0, Math.cos(a) * .18)); b.cyl(.02, .02, 1.8, DARK, 0, .1, 0, {n: 6}); b.box(.75, .75, .16, DARK, 0, 1.55, 0); b.box(.68, .68, .01, '#fff7e0', 0, 1.58, .09, {k: 'glow'}); })); b.furn(-4.6, 7.2, Math.PI / 2, () => { [0, 2.1, 4.2].forEach(a => b.box(.03, 1.1, .03, DARK, Math.sin(a) * .16, 0, Math.cos(a) * .16)); b.rbox(.26, .22, .34, DARK, 0, 1.1, 0); b.cyl(.08, .09, .2, '#111', 0, 1.12, .24, {rx: 1.57}); });
   b.furn(-14.2, 2.4, 0, () => { b.cyl(.05, .3, .7, '#e0407b', 0, .5, .2, {rx: -1.35}); b.box(.4, .5, .4, '#fff', 0, 0, 0); }); plant(b, -14.3, 9.2, 1.1, '#ffb800'); plant(b, -5.6, 9.3, .9); spot('studio', 'promosi', -5.3, 7.2, Math.PI / 2, {pose: 'point', ex: -5.8});
@@ -166,8 +170,34 @@ function floor2(b) {
   b.furn(3.4, 8.9, Math.PI, () => sofa(b, '#f0e6d6', 2.8)); b.furn(3.4, 7.2, 0, () => coffeeTable(b, '#4a2c18')); b.furn(1.1, 6.4, Math.PI / 2, () => { b.rbox(2.2, .7, .6, '#3b2211', 0, 0, 0); b.box(2.1, .8, .5, '#4fb8e8', 0, .72, 0, {k: 'water'}); b.box(2.2, .06, .6, '#3b2211', 0, 1.52, 0); ['#ff8a3c', '#ffd166', '#ff5d8f', '#fff'].forEach((c, i) => { b.sph(.07, c, -.7 + i * .45, .98 + (i % 2) * .22, .05, {sx: 1.7, sy: 1, sz: .5, n: 8}); b.box(.1, .1, .02, c, -.86 + i * .45, .93 + (i % 2) * .22, .05, {rz: .78}); }); for (let i = 0; i < 5; i++) b.box(.04, .2 + R() * .3, .04, '#3f9a57', -.8 + i * .4, .74, -.1); });
   b.at(3.6, 0, 1.52, 0, () => board(b, 2.4, 1.6, 'batik', 1)); b.furn(14.3, 9.2, 0, () => lampStand(b)); b.furn(11.5, 1.9, 0, () => shelf(b, 3.4, 2.1, '#4a2c18')); plant(b, 6.6, 9.2, 1.2, '#c23b2e'); plant(b, .8, 2.3, 1);
 }
+const lemari = (b, c = '#8fa3bd') => { b.rbox(.62, 1.5, .6, c, 0, 0, 0, {k: 'metal'}); for (let i = 0; i < 4; i++) { b.box(.54, .32, .02, '#dbe4ef', 0, .06 + i * .36, .3); b.box(.16, .03, .03, DARK, 0, .24 + i * .36, .32); b.box(.14, .06, .005, '#fff', 0, .3 + i * .36, .312); } };
+const speaker = b => { b.rbox(.4, .9, .4, '#1b2136', 0, 0, 0, {r: .03}); [[.26, .13], [.62, .09]].forEach(([y, r]) => { b.tor(r, .02, STEEL, 0, y, .2); b.cyl(r * .8, r * .5, .03, '#39415c', 0, y - .015, .2, {rx: 1.57}); }); };
+const tripod = (b, h) => { [0, 2.1, 4.2].forEach(a => b.box(.03, h, .03, DARK, Math.sin(a) * .16, 0, Math.cos(a) * .16)); };
+function floor3(b) {
+  shell(b, 3, [{x0: -15, x1: 0, z0: -9.95, z1: -1.4, door: -7.5, pat: 'wood', fc: '#d3bd9d', c: '#1d6fa5', wall: '#c4dcec'}, {x0: 0, x1: 15, z0: -9.95, z1: -1.4, door: 7.5, pat: 'carpet', fc: '#3f3a63', c: '#7a3ff2', wall: '#574a94'}, {x0: -15, x1: 0, z0: 1.4, z1: 9.95, door: -7.5, pat: 'carpet', fc: '#7a4632', c: '#c2410c'}, {x0: 0, x1: 15, z0: 1.4, z1: 9.95, door: 7.5, pat: 'tile', fc: '#efe6cf', c: '#96690a'}]);
+  // administrasi
+  wdesk(b, 'ratna', 'admin', -13, -6.4, {c: '#1d6fa5', tex: ['surat', 'kanban']}); wdesk(b, 'hendra', 'admin', -8.6, -6.4, {c: '#2e7d32', n: 3, tex: ['sheet', 'chart', 'sheet']});
+  b.at(-10.6, 0, -9.86, 0, () => board(b, 3.8, 1.8, 'sheet', 1)); [-5.8, -5.15, -4.5, -3.85, -3.2].forEach(x => b.furn(x, -9.5, 0, () => lemari(b))); b.furn(-1.2, -9.5, 0, () => shelf(b, 1.9, 2.4));
+  b.furn(-1.1, -5.2, -Math.PI / 2, () => { b.rbox(1.3, .85, .7, '#eef1f6', 0, 0, 0); b.rbox(1.3, .22, .72, '#39415c', 0, .85, 0); b.box(.5, .02, .4, '#fff', -.2, 1.07, .05); b.box(.3, .04, .2, '#5ad1ff', .42, 1.07, .2, {k: 'glow'}); b.box(.7, .03, .4, '#fff', 0, .5, .5); }); rug(b, -3.9, -5.4, 1.6, '#1d6fa5', '#3d8dc0'); b.furn(-3.9, -5.4, 0, () => { b.cyl(.6, .6, .05, WOOD, 0, .7, 0, {n: 28}); b.cyl(.05, .05, .7, DARK, 0, 0, 0, {n: 8}); b.cyl(.3, .32, .03, DARK, 0, 0, 0); for (let i = 0; i < 6; i++) b.box(.3, .015, .22, i % 2 ? '#fff' : '#cfe0ff', -.15, .75 + i * .015, .05, {ry: i * .06}); b.cyl(.05, .07, .12, '#7a3d2a', .25, .75, -.1); b.sph(.05, WOOD, .25, .92, -.1, {n: 8}); });
+  plant(b, -14.3, -2.2, 1.2); plant(b, -14.3, -9.2, 1, '#1d6fa5'); spot('arsip', 'admin', -4.5, -8.5, Math.PI, {pose: 'read', ex: -5.8});
+  // studio video
+  wdesk(b, 'mei', 'studio', 2, -6.4, {c: '#7a3ff2', n: 3, tex: ['timeline', 'art', 'timeline'], top: '#2c2a45'}); wdesk(b, 'galih', 'studio', 6.6, -6.4, {c: '#e0552b', n: 3, tex: ['timeline', 'design', 'code'], top: '#2c2a45'});
+  b.at(4.4, 0, -9.86, 0, () => board(b, 3.8, 1.9, 'timeline', 1)); b.box(4.6, 2.9, .06, '#22b455', 12.4, 0, -9.7); b.box(4.6, .02, 3.6, '#22b455', 12.4, .012, -7.9); b.furn(12.4, -8.7, 0, () => { b.rbox(.9, .45, .9, '#fff', 0, 0, 0); b.sph(.22, '#ffb800', 0, .68, 0, {n: 14}); b.box(.03, .5, .03, '#fff', 0, .45, 0); });
+  b.furn(12.4, -4.9, Math.PI, () => { tripod(b, 1.2); b.rbox(.3, .26, .42, DARK, 0, 1.2, 0); b.cyl(.09, .1, .22, '#111', 0, 1.23, .28, {rx: 1.57}); b.box(.22, .16, .02, '#5ad1ff', 0, 1.26, -.22, {k: 'glow'}); b.sph(.025, '#ff3b3b', .1, 1.49, .15, {k: 'glow', n: 8}); });
+  [[10.1, -6.2, 2.5], [14.4, -6.2, -2.5]].forEach(([x, z, r]) => b.furn(x, z, r, () => { tripod(b, .9); b.cyl(.02, .02, 1.9, DARK, 0, .1, 0, {n: 6}); b.box(.8, .8, .16, DARK, 0, 1.6, 0); b.box(.72, .72, .01, '#fff7e0', 0, 1.64, .09, {k: 'glow'}); })); b.furn(14.2, -2.2, 0, () => { b.rbox(.9, .5, .6, '#20242f', 0, 0, 0); b.rbox(.8, .4, .5, '#e0552b', 0, .5, 0); }); plant(b, .8, -2.2, 1); spot('rekam', 'studio', 11.6, -4.4, Math.PI - .3, {pose: 'type', ex: 9.6});
+  // studio suara
+  wdesk(b, 'melati', 'suara', -13, 6.6, {c: '#c2410c', tex: ['wave', 'surat'], top: '#fff'}); b.at(-11.6, 0, 1.52, 0, () => board(b, 3.4, 1.6, 'wave', 1));
+  b.box(5, .03, 4.6, '#3b2a4f', -3, .012, 7.2); glassWall(b, -5.6, 4.9, -1.6, 4.9, '#c2410c', 2.6); for (let i = 0; i < 9; i++) for (let k = 0; k < 4; k++) b.box(.06, .5, .44, (i + k) % 2 ? '#51396e' : '#6d4c91', -.36, .25 + k * .56, 5.3 + i * .52);
+  b.furn(-2.4, 7.2, -Math.PI / 2, () => { b.cyl(.2, .24, .04, DARK, 0, 0, 0); b.cyl(.018, .018, 1.42, STEEL, 0, 0, 0, {k: 'metal', n: 8}); b.cap_(.07, .12, '#20242f', 0, 1.5, .06, {rx: .4}); b.tor(.13, .012, STEEL, 0, 1.5, .1, {k: 'metal'}); b.cyl(.13, .13, .01, '#111', 0, 1.42, .3, {rx: 1.57, n: 20}); }); [[-1, 5.6], [-1, 8.9]].forEach(([x, z]) => b.furn(x, z, -Math.PI / 2, () => speaker(b)));
+  b.furn(-8.4, 8.6, Math.PI, () => sofa(b, '#e8a13c', 2.4)); b.furn(-8.4, 6.8, 0, () => coffeeTable(b)); plant(b, -14.3, 9.2, 1.1, '#c2410c'); plant(b, -5.2, 9.3, .9); spot('mikrofon', 'suara', -3.3, 7.2, Math.PI / 2, {pose: 'read', ex: -6.3});
+  // ruang cetak
+  wdesk(b, 'bagas', 'cetak', 2, 6.6, {c: '#96690a', tex: ['design', 'swatch'], top: '#fff'});
+  b.furn(7.4, 7.6, 0, () => { b.rbox(3.6, .5, .8, '#39415c', 0, .62, 0, {r: .06}); b.box(3.3, .06, .5, '#1b2136', 0, 1.12, 0); [-1.6, 1.6].forEach(x => b.box(.14, .64, .7, DARK, x, 0, 0)); b.rbox(.4, .3, .5, '#e8662a', -1.55, 1.1, 0); b.box(.24, .14, .02, '#6bffb0', -1.55, 1.2, -.26, {k: 'glow'}); b.plane(3, 1, 'scr:spanduk', 0, .62, -.72, Math.PI, .32); b.cyl(.1, .1, 3.2, '#fff', 0, .1, .1, {rz: 1.57}); }); spot('cetak', 'cetak', 6.4, 5.7, 0, {pose: 'type', ex: 4.6});
+  b.at(12.2, 0, 1.52, 0, () => board(b, 4.4, 1.47, 'spanduk', 1)); [['#ff5d5d', 0], ['#3a6bff', .3], ['#ffb800', .6], ['#19b58a', .9], ['#fff', 1.2]].forEach(([c, d], i) => b.furn(10.6 + d, 9.4, 0, () => b.cyl(.12, .12, 1.5 + (i % 3) * .25, c, 0, 0, 0)));
+  b.furn(12.8, 6.3, 0, () => { b.rbox(2.6, .08, 1.5, '#2e7d5b', 0, .84, 0, {r: .02}); [[-1.15, -.6], [1.15, -.6], [-1.15, .6], [1.15, .6]].forEach(([x, z]) => b.box(.08, .84, .08, DARK, x, 0, z)); for (let i = 0; i < 6; i++) b.box(.3, .012, .42, ['#ffd1dc', '#fff', '#ffe9a8'][i % 3], -.9 + i * .34, .92, -.2 + (i % 2) * .35, {ry: (i - 3) * .12}); b.box(1.4, .02, .06, STEEL, 0, .92, .6, {k: 'metal'}); }); b.furn(14.4, 9, 0, () => { b.box(.7, .06, .4, DARK, 0, 0, 0); b.box(.62, 1.8, .02, '#e0407b', 0, .06, 0); b.box(.5, .3, .03, '#fff', 0, 1.3, 0); b.box(.5, .06, .03, '#ffd166', 0, 1.1, 0); }); plant(b, .8, 9.2, 1.1);
+}
 function roof(b) {
-  shell(b, 3); b.kind = 'out'; floorPat(b, -15, 15, -10, 10, 'tile', '#cfc8bb'); floorPat(b, -12, 6, 1.6, 9, 'wood', '#c08a5a', .012);
+  shell(b, 4); b.kind = 'out'; floorPat(b, -15, 15, -10, 10, 'tile', '#cfc8bb'); floorPat(b, -12, 6, 1.6, 9, 'wood', '#c08a5a', .012);
   [[0, 10.3, 30.8, .2], [0, -10.3, 30.8, .2]].forEach(([x, z, w, d]) => { b.box(w, .3, d, '#f4f1ea', x, 0, z); b.box(w, .7, .03, '#bfe0ff', x, .3, z, {k: 'glass'}); b.box(w, .05, .07, DARK, x, 1, z); }); [-15.3, 15.3].forEach(x => { b.box(.2, .3, 20.6, '#f4f1ea', x, 0, 0); b.box(.03, .7, 20.6, '#bfe0ff', x, .3, 0, {k: 'glass'}); b.box(.07, .05, 20.6, DARK, x, 1, 0); }); b.colliders.push([-16, 10, 16, 11], [-16, -11, 16, -10], [-16, -11, -15, 11], [15, -11, 16, 11]);
   b.furn(14, 0, 0, () => { b.box(2.2, 2.9, .2, '#f4f1ea', 0, 0, -1.4); b.box(2.2, 2.9, .2, '#f4f1ea', 0, 0, 1.4); b.box(.2, 2.9, 2.6, '#f4f1ea', 1, 0, 0); b.box(2.7, .2, 3.3, '#d8743c', 0, 2.9, 0); }, false); b.colliders.push([12.9, -1.5, 15, -1.2], [12.9, 1.2, 15, 1.5]);
   // panel surya
@@ -205,14 +235,14 @@ function outside(b) {
 }
 export function makeWorld(scene) {
   const cityGlow = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .4}), mats = {...SCREENS, cityglow: cityGlow}, floors = [];
-  [floor0, floor1, floor2, roof].forEach((fn, i) => { const b = new Builder(); fn(b); const g = b.build(mats); g.userData = {i, base: i * FH, colliders: b.colliders}; g.position.y = i * FH;
-    g.doors = []; if (i < 3 || i === 3) [-1, 1].forEach(s => { const d = new THREE.Mesh(new THREE.BoxGeometry(.06, 2.46, .8), new THREE.MeshStandardMaterial({color: '#c3cad6', metalness: .7, roughness: .3})); d.position.set(13, 1.24, s * .4); d.userData.s = s; d.castShadow = true; g.add(d); g.doors.push(d); });
+  [floor0, floor1, floor2, floor3, roof].forEach((fn, i) => { const b = new Builder(); fn(b); const g = b.build(mats); g.userData = {i, base: i * FH, colliders: b.colliders}; g.position.y = i * FH;
+    g.doors = []; [-1, 1].forEach(s => { const d = new THREE.Mesh(new THREE.BoxGeometry(.06, 2.46, .8), new THREE.MeshStandardMaterial({color: '#c3cad6', metalness: .7, roughness: .3})); d.position.set(13, 1.24, s * .4); d.userData.s = s; d.castShadow = true; g.add(d); g.doors.push(d); });
     scene.add(g); floors.push(g); });
   const b = new Builder(); outside(b); const ext = b.build(mats); scene.add(ext);
   const cb = new Builder(); cb.kind = 'out'; cb.box(6.4, .16, 3.4, '#d8743c', -5, 2.95, 11.6); [-7.8, -2.2].forEach(x => cb.box(.16, 3.35, .16, DARK, x, -.4, 13)); cb.box(5.8, .04, .2, '#fff3d6', -5, 2.92, 12.9, {k: 'glow'}); const canopy = cb.build(); scene.add(canopy);
   // papan nama
   const sign = textTex('WIRDAN OFFICE AI', {w: 2048, h: 200, size: 150}); const sm = new THREE.Mesh(new THREE.PlaneGeometry(18, 1.76), new THREE.MeshBasicMaterial({map: sign, transparent: true, toneMapped: false, side: THREE.DoubleSide})); sm.position.set(0, 2.05, 10.36);
-  const bg = new THREE.Mesh(new THREE.BoxGeometry(18.6, 1.9, .16), new THREE.MeshStandardMaterial({color: '#c9502c', roughness: .6})); bg.position.set(0, 2.05, 10.26); bg.castShadow = true; floors[3].add(sm, bg);
+  const bg = new THREE.Mesh(new THREE.BoxGeometry(18.6, 1.9, .16), new THREE.MeshStandardMaterial({color: '#c9502c', roughness: .6})); bg.position.set(0, 2.05, 10.26); bg.castShadow = true; floors[4].add(sm, bg);
   // inti Company Brain
   const core = new THREE.Group(); core.position.set(6, 1.75, -6); const cm = new THREE.MeshBasicMaterial({color: '#7fe0ff', wireframe: true}), ball = new THREE.Mesh(new THREE.IcosahedronGeometry(.72, 2), cm), inn = new THREE.Mesh(new THREE.SphereGeometry(.44, 24, 16), new THREE.MeshBasicMaterial({color: '#d8f6ff'})), rings = [1, 1.18, 1.36].map((r, i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, .02, 8, 64), new THREE.MeshBasicMaterial({color: ['#5ad1ff', '#ffd166', '#ff9fe0'][i]})); m.rotation.set(i * 1.1 + .6, i, 0); core.add(m); return m; }); core.add(ball, inn); floors[0].add(core);
   // bendera

@@ -26,8 +26,10 @@ async function sample(input, o = {}) {
 }
 
 // Antarmuka yang sama dengan versi artifact, sehingga main.js dipakai apa adanya.
-const services = u => ({
+const services = (u, me) => ({
   sample,
+  // suara AI hanya tersedia bila kunci Google Text-to-Speech dipasang di Worker
+  suara: me.suara ? async (teks, suara, laju) => { const r = await (await api('/suara', {method: 'POST', body: JSON.stringify({teks, suara, laju})})).json(); return 'data:audio/mpeg;base64,' + r.audio; } : null,
   user: {id: async () => u.uid},
   db: {collection: () => ({
     get: async () => { const s = await (await api('/state')).json(); const docs = s.projects.map(p => ({id: 'proj-' + p.id, data: () => p})); if (s.brain) docs.push({id: 'brain', data: () => s.brain}); return {docs}; },
@@ -37,13 +39,13 @@ const services = u => ({
 
 async function enter(u) {
   if (started) return; started = true; $('google').hidden = true; say('Memeriksa akses…');
-  try { await api('/me'); } catch (e) {
+  let me; try { me = await (await api('/me')).json(); } catch (e) {
     started = false; await signOut(auth); $('google').hidden = false;
     return say(e.code === 'not_allowed' ? 'Akun ini belum terdaftar di Wirdan Office AI. Minta pemilik menambahkan email Anda.' : 'Gagal masuk: ' + e.message + '.');
   }
   say('Membangun gedung…');
-  const s = services(u); window.claude = {use: async n => s[n] || null};
-  window.KANTOR = {ls: 'wirdan-' + u.uid, note: 'Memakai API Claude milik kantor ini: 7 sampai 11 panggilan per proyek. Tidak ada yang diterbitkan tanpa persetujuan Anda.'};
+  const s = services(u, me); window.claude = {use: async n => s[n] || null};
+  window.KANTOR = {ls: 'wirdan-' + u.uid};
   $('logout').hidden = false; $('logout').onclick = async () => { await signOut(auth); location.reload(); };
   await import('./main.js');
 }
@@ -53,5 +55,5 @@ try {
   if (!c.apiKey || !c.projectId || /^GANTI/.test(c.apiKey + c.projectId)) throw new Error('Firebase belum diatur. Isi FIREBASE_* di wrangler.jsonc.');
   auth = getAuth(initializeApp(c)); auth.languageCode = 'id';
   $('google').onclick = async () => { say('Menunggu Google…'); try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { say(e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request' ? 'Jendela Google ditutup. Coba lagi.' : e.code === 'auth/unauthorized-domain' ? 'Domain ini belum diizinkan di Firebase Authentication.' : e.code === 'auth/popup-blocked' ? 'Browser memblokir jendela Google. Izinkan pop-up, lalu coba lagi.' : 'Gagal masuk. Coba lagi.'); } };
-  onAuthStateChanged(auth, u => { if (u) enter(u).catch(() => say('Gedung 3D gagal dimuat. Muat ulang halaman.')); else if (!started) { $('google').hidden = false; if (/Menyiapkan/.test($('lt').textContent)) say('Enam karyawan AI menunggu target Anda.'); } });
+  onAuthStateChanged(auth, u => { if (u) enter(u).catch(() => say('Gedung 3D gagal dimuat. Muat ulang halaman.')); else if (!started) { $('google').hidden = false; if (/Menyiapkan/.test($('lt').textContent)) say('Empat belas karyawan AI menunggu tugas Anda.'); } });
 } catch (e) { say(e.message); }

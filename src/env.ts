@@ -9,4 +9,5 @@ export interface Env {
   // Rahasia: diisi di dashboard Cloudflare (Variables and Secrets, tipe Secret)
   ALLOWED_EMAILS?: string;
   ANTHROPIC_API_KEY?: string;
+  GOOGLE_TTS_API_KEY?: string; // opsional: suara AI untuk voice note dan narasi video
 }

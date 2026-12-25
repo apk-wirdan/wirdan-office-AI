@@ -22,14 +22,15 @@ const sse = () => [
 
 beforeAll(async () => {
   proxy = await getPlatformProxy<Env>({ persist: false });
- env = { ...proxy.env, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_EMAILS: "bos@contoh.id, @tim.id", GEMINI_API_KEY: "uji", GEMINI_MODEL: "gemini-4-neon", DAILY_TOKEN_LIMIT: "300" };
+  env = { ...proxy.env, FIREBASE_PROJECT_ID: PROJECT, ALLOWED_EMAILS: "bos@contoh.id, @tim.id", ANTHROPIC_API_KEY: "uji", DAILY_TOKEN_LIMIT: "300" };
   for (const q of readFileSync("migrations/0001_awal.sql", "utf8").replace(/--.*$/gm, "").split(";").map((s) => s.trim()).filter(Boolean)) await env.DB.prepare(q).run();
   const pair = await generateKeyPair("RS256"); key = pair.privateKey; bad = (await generateKeyPair("RS256")).privateKey;
   const jwk = { ...(await exportJWK(pair.publicKey)), kid: "k", alg: "RS256", use: "sig" };
   vi.stubGlobal("fetch", async (u: any, init: any) => {
     const url = String(u.url ?? u);
-    if (url.includes("googleapis.com")) return Response.json({ keys: [jwk] });
+    if (url.includes("www.googleapis.com")) return Response.json({ keys: [jwk] });
     if (url.includes("api.anthropic.com")) { sent = JSON.parse(init.body); return apiStatus === 200 ? new Response(sse(), { headers: { "content-type": "text/event-stream" } }) : Response.json({ type: "error", error: { type: "authentication_error", message: "x" } }, { status: apiStatus }); }
+    if (url.includes("texttospeech")) { sent = JSON.parse(init.body); return Response.json({ audioContent: "QUJD" }); }
     throw new Error("panggilan tak terduga: " + url);
   });
 });
@@ -80,4 +81,28 @@ test("Claude dialirkan, dihitung, dan dibatasi per hari", async () => {
   const b = await token("b", "rekan@tim.id");
   stop = "refusal"; expect((await lines(await call("/ai", b, "POST", ask) as any)).at(-1).error.code).toBe("refusal");
   apiStatus = 401; expect((await lines(await call("/ai", b, "POST", ask) as any)).at(-1).error.code).toBe("setup");
+});
+
+test("lampiran gambar dan PDF diteruskan, isi asing ditolak", async () => {
+  const c = await token("c", "rekan3@tim.id"); await call("/me", c);
+  const img = { type: "image", source: { type: "base64", media_type: "image/png", data: "QUJD" } }, pdf = { type: "document", source: { type: "base64", media_type: "application/pdf", data: "QUJD" } };
+  const ask = (content: unknown) => call("/ai", c, "POST", { messages: [{ role: "user", content }] });
+  const r = await ask([pdf, img, { type: "text", text: "Ringkas" }]); await r.text(); await Promise.all(pending);
+  expect(r.status).toBe(200);
+  expect(sent.messages[0].content).toEqual([{ ...pdf, cache_control: { type: "ephemeral" } }, img, { type: "text", text: "Ringkas" }]);
+  expect((await ask([{ type: "document", source: { type: "url", url: "https://x" } }])).status).toBe(400);
+  expect((await ask([{ type: "tool_result", text: "x" }])).status).toBe(400);
+  expect((await ask([])).status).toBe(400);
+});
+
+test("suara AI opsional", async () => {
+  const d = await token("d", "rekan4@tim.id");
+  expect(((await (await call("/me", d)).json()) as any).suara).toBe(false);
+  expect((await call("/suara", d, "POST", { teks: "Halo" })).status).toBe(503);
+  env.GOOGLE_TTS_API_KEY = "uji";
+  expect(((await (await call("/me", d)).json()) as any).suara).toBe(true);
+  expect(await (await call("/suara", d, "POST", { teks: "Halo", suara: "pria", laju: 1.1 })).json()).toEqual({ audio: "QUJD" });
+  expect(sent.voice).toEqual({ languageCode: "id-ID", name: "id-ID-Wavenet-B" });
+  expect((await call("/suara", d, "POST", { teks: "" })).status).toBe(400);
+  env.GOOGLE_TTS_API_KEY = undefined;
 });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wirdan Office AI</title>
-<meta name="description" content="Wirdan Office AI, kantor virtual 3D dengan enam karyawan AI.">
+<meta name="description" content="Wirdan Office AI, kantor virtual 3D dengan empat belas karyawan AI untuk aplikasi, surat, Excel, desain, video, dan iklan.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
@@ -19,7 +19,7 @@
 <div id="sys"><button id="logout" hidden>Keluar</button></div>
 
 <nav id="lift" aria-label="Pilih lantai">
-  <button data-v="3" title="Taman atap">Atap</button><button data-v="2" title="Lantai 3: CEO, rapat, pemasaran, pemilik">3</button><button data-v="1" title="Lantai 2: riset, produksi, kreatif, QA">2</button><button data-v="0" title="Lantai 1: lobi, pantry, ruang main, Company Brain">1</button>
+  <button data-v="4" title="Taman atap">Atap</button><button data-v="3" title="Lantai 4: administrasi, studio video, studio suara, ruang cetak">4</button><button data-v="2" title="Lantai 3: CEO, rapat, pemasaran, pemilik">3</button><button data-v="1" title="Lantai 2: riset, produksi, kreatif, QA">2</button><button data-v="0" title="Lantai 1: lobi, pantry, ruang main, Company Brain">1</button>
   <hr><button data-v="gedung" title="Lihat gedung utuh">Utuh</button><button data-v="urai" title="Lihat semua lantai terpisah">Urai</button>
 </nav>
 <div id="tools"><button id="night">Malam</button><button id="walk">Jalan kaki</button><button id="names" aria-pressed="false">Nama</button></div>
@@ -30,9 +30,12 @@
   <nav id="tabs"><button data-t="proyek">Proyek</button><button data-t="tim">Tim</button><button data-t="inbox">Inbox <b id="n"></b></button><button data-t="brain">Brain</button></nav>
   <div id="body">
     <section id="t-proyek">
-      <form id="f"><label for="goal">Target produk Anda</label>
+      <form id="f"><b id="kerjaLabel">Pilih pekerjaan</b><div id="kerja" role="group" aria-labelledby="kerjaLabel"></div>
+      <label for="goal" id="goalLabel">Target produk Anda</label>
       <textarea id="goal" rows="3" placeholder="Contoh: aplikasi web untuk mencatat utang piutang warung"></textarea>
       <div id="chips" class="chips"></div>
+      <div id="opsi" class="opsi" hidden></div>
+      <div id="titip"></div><button type="button" id="lampirkan" hidden>Lampirkan berkas</button><input type="file" id="berkas" multiple hidden>
       <div class="row"><button class="pri" id="go">Tugaskan tim</button><button type="button" id="demo">Putar contoh</button></div>
       <p class="sm" id="ainote">Memeriksa sambungan ke Claude…</p></form>
       <div id="proj"></div><div id="hist"></div>
