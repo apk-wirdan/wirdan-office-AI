@@ -1,0 +1,7 @@
+#load{background:#c9502c url(/img/gedung.jpg) center/cover;place-content:center start;padding:clamp(16px,6vw,96px)}
+#card{display:grid;gap:14px;text-align:left;background:#fff;color:#16203a;border-radius:28px;padding:32px;width:min(420px,calc(100vw - 32px))}
+#card strong{font-size:clamp(36px,6vw,52px)}
+#google{display:flex;align-items:center;justify-content:center;gap:12px;background:#16203a;color:#fff;min-height:52px}
+#google svg{background:#fff;border-radius:6px;padding:3px}
+#logout{background:var(--p);color:var(--ink)}
+@media(max-width:820px){#load{place-content:end center;padding:16px}}

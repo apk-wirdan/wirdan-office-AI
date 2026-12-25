@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wirdan Office AI</title>
+<meta name="description" content="Wirdan Office AI, kantor virtual 3D dengan enam karyawan AI.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/login.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Gedung kantor virtual 3D. Seret untuk memutar, cubit atau gulir untuk mendekat, ketuk karakter atau ruangan untuk detail."></canvas>
+<div id="labels"></div>
+
+<header id="top"><h1>Wirdan Office AI</h1><p id="status">Semua tim siap menerima target.</p></header>
+<div id="sys"><button id="logout" hidden>Keluar</button></div>
+
+<nav id="lift" aria-label="Pilih lantai">
+  <button data-v="3" title="Taman atap">Atap</button><button data-v="2" title="Lantai 3: CEO, rapat, pemasaran, pemilik">3</button><button data-v="1" title="Lantai 2: riset, produksi, kreatif, QA">2</button><button data-v="0" title="Lantai 1: lobi, pantry, ruang main, Company Brain">1</button>
+  <hr><button data-v="gedung" title="Lihat gedung utuh">Utuh</button><button data-v="urai" title="Lihat semua lantai terpisah">Urai</button>
+</nav>
+<div id="tools"><button id="night">Malam</button><button id="walk">Jalan kaki</button><button id="names" aria-pressed="false">Nama</button></div>
+
+<div id="hud" hidden><p id="hint"></p><div id="stick" aria-hidden="true"><i></i></div><button id="talk" hidden></button></div>
+
+<aside id="panel">
+  <nav id="tabs"><button data-t="proyek">Proyek</button><button data-t="tim">Tim</button><button data-t="inbox">Inbox <b id="n"></b></button><button data-t="brain">Brain</button></nav>
+  <div id="body">
+    <section id="t-proyek">
+      <form id="f"><label for="goal">Target produk Anda</label>
+      <textarea id="goal" rows="3" placeholder="Contoh: aplikasi web untuk mencatat utang piutang warung"></textarea>
+      <div id="chips" class="chips"></div>
+      <div class="row"><button class="pri" id="go">Tugaskan tim</button><button type="button" id="demo">Putar contoh</button></div>
+      <p class="sm" id="ainote">Memeriksa sambungan ke Claude…</p></form>
+      <div id="proj"></div><div id="hist"></div>
+    </section>
+    <section id="t-tim" hidden></section>
+    <section id="t-inbox" hidden></section>
+    <section id="t-brain" hidden><h2>Company Brain</h2><p>Dibaca semua karyawan AI sebelum bekerja. Perubahan tersimpan otomatis.</p><form id="bf"></form></section>
+    <section id="t-detail" hidden></section>
+  </div>
+</aside>
+
+<dialog id="view"><header><h2 id="vt"></h2><div class="row"><button id="vmode"></button><button id="vcopy">Salin</button><button id="vsave" hidden>Unduh</button><button id="vclose">Tutup</button></div></header><div id="vb"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="load"><div id="card"><strong>Wirdan Office AI</strong><span id="lt">Menyiapkan kantor…</span>
+<button id="google" hidden><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600c-.5-1.500-.8-3-.8-4.600s.3-3.100.8-4.600l-8-6.200C.900 16.500 0 20.100 0 24s.9 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>Masuk dengan Google</button></div></div>
+<script>addEventListener('error',e=>{const l=document.getElementById('lt');if(l&&!window.__ok)l.textContent='Gedung 3D gagal dimuat. Muat ulang halaman, atau coba browser lain yang mendukung WebGL.'},true)</script>
+<script type="module" src="js/boot.js"></script>
+</body>
+</html>
